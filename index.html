@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokemon Fire Red - Battle Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Pokemon Selection Screen -->
+        <div class="selection-screen" id="selectionScreen">
+            <div class="game-header">
+                <h1>⚡ בחר את הפוקימון שלך ⚡</h1>
+            </div>
+            <div class="pokemon-selection">
+                <button class="pokemon-card" data-pokemon="charizard">
+                    <div class="card-emoji">🔥</div>
+                    <div class="card-name">Charizard</div>
+                    <div class="card-type">Fire Type</div>
+                    <div class="card-level">Lv. 50</div>
+                </button>
+                <button class="pokemon-card" data-pokemon="venusaur">
+                    <div class="card-emoji">🌿</div>
+                    <div class="card-name">Venusaur</div>
+                    <div class="card-type">Grass Type</div>
+                    <div class="card-level">Lv. 50</div>
+                </button>
+                <button class="pokemon-card" data-pokemon="blastoise">
+                    <div class="card-emoji">💧</div>
+                    <div class="card-name">Blastoise</div>
+                    <div class="card-type">Water Type</div>
+                    <div class="card-level">Lv. 50</div>
+                </button>
+                <button class="pokemon-card" data-pokemon="pikachu">
+                    <div class="card-emoji">⚡</div>
+                    <div class="card-name">Pikachu</div>
+                    <div class="card-type">Electric Type</div>
+                    <div class="card-level">Lv. 50</div>
+                </button>
+                <button class="pokemon-card" data-pokemon="dragonite">
+                    <div class="card-emoji">🐉</div>
+                    <div class="card-name">Dragonite</div>
+                    <div class="card-type">Dragon Type</div>
+                    <div class="card-level">Lv. 50</div>
+                </button>
+                <button class="pokemon-card" data-pokemon="gyarados">
+                    <div class="card-emoji">🐉</div>
+                    <div class="card-name">Gyarados</div>
+                    <div class="card-type">Water Type</div>
+                    <div class="card-level">Lv. 50</div>
+                </button>
+                <button class="pokemon-card" data-pokemon="arcanine">
+                    <div class="card-emoji">🐕</div>
+                    <div class="card-name">Arcanine</div>
+                    <div class="card-type">Fire Type</div>
+                    <div class="card-level">Lv. 50</div>
+                </button>
+                <button class="pokemon-card" data-pokemon="lapras">
+                    <div class="card-emoji">🦕</div>
+                    <div class="card-name">Lapras</div>
+                    <div class="card-type">Water Type</div>
+                    <div class="card-level">Lv. 50</div>
+                </button>
+                <button class="pokemon-card" data-pokemon="snorlax">
+                    <div class="card-emoji">🦘</div>
+                    <div class="card-name">Snorlax</div>
+                    <div class="card-type">Normal Type</div>
+                    <div class="card-level">Lv. 50</div>
+                </button>
+                <button class="pokemon-card" data-pokemon="machamp">
+                    <div class="card-emoji">💪</div>
+                    <div class="card-name">Machamp</div>
+                    <div class="card-type">Fighting Type</div>
+                    <div class="card-level">Lv. 50</div>
+                </button>
+                <button class="pokemon-card" data-pokemon="alakazam">
+                    <div class="card-emoji">🧠</div>
+                    <div class="card-name">Alakazam</div>
+                    <div class="card-type">Electric Type</div>
+                    <div class="card-level">Lv. 50</div>
+                </button>
+                <button class="pokemon-card" data-pokemon="articuno">
+                    <div class="card-emoji">🦅</div>
+                    <div class="card-name">Articuno</div>
+                    <div class="card-type">Ice Type</div>
+                    <div class="card-level">Lv. 50</div>
+                </button>
+                <button class="pokemon-card" data-pokemon="zapdos">
+                    <div class="card-emoji">⚡</div>
+                    <div class="card-name">Zapdos</div>
+                    <div class="card-type">Electric Type</div>
+                    <div class="card-level">Lv. 50</div>
+                </button>
+                <button class="pokemon-card" data-pokemon="moltres">
+                    <div class="card-emoji">🔥</div>
+                    <div class="card-name">Moltres</div>
+                    <div class="card-type">Fire Type</div>
+                    <div class="card-level">Lv. 50</div>
+                </button>
+                <button class="pokemon-card" data-pokemon="mewtwo">
+                    <div class="card-emoji">👾</div>
+                    <div class="card-name">Mewtwo</div>
+                    <div class="card-type">Electric Type</div>
+                    <div class="card-level">Lv. 50</div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Battle Screen -->
+        <div class="battle-screen" id="battleScreen" style="display: none;">
+        <div class="game-header">
+            <h1>⚡ Pokemon Fire Red Battle ⚡</h1>
+        </div>
+
+        <div class="battle-arena">
+            <!-- Enemy Pokemon -->
+            <div class="enemy-section">
+                <div class="pokemon-info">
+                    <div class="pokemon-name" id="enemyName">Venusaur</div>
+                    <div class="pokemon-level">Lv. 45</div>
+                </div>
+                <div class="pokemon-sprite enemy" id="enemySprite">🌿</div>
+                <div class="hp-bar">
+                    <div class="hp-fill" id="enemyHP"></div>
+                </div>
+                <div class="hp-text" id="enemyHPText">180/180</div>
+            </div>
+
+            <!-- Battle Log -->
+            <div class="battle-log">
+                <div id="battleText">בחרו התקפה כדי להתחיל!</div>
+            </div>
+
+            <!-- Player Pokemon -->
+            <div class="player-section">
+                <div class="pokemon-info">
+                    <div class="pokemon-name" id="playerName">Charizard</div>
+                    <div class="pokemon-level">Lv. 50</div>
+                </div>
+                <div class="pokemon-sprite player" id="playerSprite">🔥</div>
+                <div class="hp-bar">
+                    <div class="hp-fill" id="playerHP"></div>
+                </div>
+                <div class="hp-text" id="playerHPText">200/200</div>
+            </div>
+        </div>
+
+        <!-- Battle Controls -->
+        <div class="battle-controls">
+            <div class="moves-grid">
+                <button class="move-btn" data-move="0">
+                    <div class="move-name">Flamethrower</div>
+                    <div class="move-type fire">🔥 Fire</div>
+                </button>
+                <button class="move-btn" data-move="1">
+                    <div class="move-name">Ember</div>
+                    <div class="move-type fire">🔥 Fire</div>
+                </button>
+                <button class="move-btn" data-move="2">
+                    <div class="move-name">Wing Attack</div>
+                    <div class="move-type normal">⚪ Normal</div>
+                </button>
+                <button class="move-btn" data-move="3">
+                    <div class="move-name">Dragon Claw</div>
+                    <div class="move-type dragon">💜 Dragon</div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Game Status -->
+        <div class="game-status" id="gameStatus"></div>
+
+        <!-- Reset Button -->
+        <div class="reset-container">
+            <button class="reset-btn" onclick="location.reload()">🔄 משחק חדש</button>
+        </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
